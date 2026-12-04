@@ -1,0 +1,195 @@
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #f3f5f9;
+  font-family: Arial, sans-serif;
+  color: #263445;
+}
+
+.app {
+  max-width: 1500px;
+  margin: auto;
+  padding: 25px;
+}
+
+.header {
+  margin-bottom: 25px;
+}
+
+.header h1 {
+  color: #174b83;
+  margin-bottom: 5px;
+}
+
+.header p {
+  color: #718096;
+}
+
+.upload-card,
+.preview-panel,
+.marker-panel,
+.stat-card {
+  background: white;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 3px 15px rgba(0,0,0,.05);
+}
+
+.upload-row {
+  display: flex;
+  gap: 15px;
+  align-items: center;
+}
+
+button {
+  border: none;
+  border-radius: 7px;
+  padding: 11px 18px;
+  background: #1769aa;
+  color: white;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: .4;
+  cursor: not-allowed;
+}
+
+.statistics {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+  margin: 20px 0;
+}
+
+.stat-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.stat-card span {
+  color: #718096;
+}
+
+.stat-card strong {
+  font-size: 28px;
+  color: #1769aa;
+}
+
+.workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 350px;
+  gap: 20px;
+  align-items: start;
+}
+
+.panel-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.panel-heading div {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.pdf-container {
+  margin-top: 20px;
+  overflow: auto;
+  background: #e9edf3;
+  padding: 20px;
+  display: flex;
+  justify-content: center;
+}
+
+.pdf-page-wrapper {
+  position: relative;
+  width: 650px;
+  height: auto;
+  background: white;
+  line-height: 0;
+}
+
+.pdf-page-wrapper canvas {
+  display: block;
+}
+
+.marker-box {
+  position: absolute;
+  border: 2px solid #ef4444;
+  background: rgba(239,68,68,.15);
+  pointer-events: none;
+  z-index: 5;
+}
+
+.marker-box.active {
+  border: 3px solid #16a34a;
+  background: rgba(22,163,74,.2);
+}
+
+.marker-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 10px;
+  border-bottom: 1px solid #edf0f4;
+  cursor: pointer;
+  border-radius: 8px;
+}
+
+.marker-item:hover {
+  background: #f1f6fc;
+}
+
+.marker-item.selected {
+  background: #e8f3ff;
+  border: 1px solid #1769aa;
+}
+
+.marker-number {
+  width: 32px;
+  height: 32px;
+  background: #1769aa;
+  color: white;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.marker-info {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.marker-info strong {
+  overflow-wrap: anywhere;
+}
+
+.marker-info span,
+.marker-info small {
+  color: #718096;
+}
+
+.error {
+  color: #c62828;
+}
+
+@media (max-width: 900px) {
+  .workspace {
+    grid-template-columns: 1fr;
+  }
+
+  .statistics {
+    grid-template-columns: 1fr;
+  }
+}
